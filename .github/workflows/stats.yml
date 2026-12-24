@@ -19,41 +19,9 @@ jobs:
         run: |
           mkdir -p cache
           if git fetch origin stats --depth=1; then
-            git show FETCH_HEAD:stats.svg > cache/stats.svg.tmp 2>/dev/null && mv cache/stats.svg.tmp cache/stats.svg || rm -f cache/stats.svg.tmp
-            git show FETCH_HEAD:streak.svg > cache/streak.svg.tmp 2>/dev/null && mv cache/streak.svg.tmp cache/streak.svg || rm -f cache/streak.svg.tmp
             git show FETCH_HEAD:top-langs.svg > cache/top-langs.svg.tmp 2>/dev/null && mv cache/top-langs.svg.tmp cache/top-langs.svg || rm -f cache/top-langs.svg.tmp
           else
             echo "stats branch not found yet, starting with an empty cache"
-          fi
-
-      - name: Refresh stats card
-        run: |
-          url="https://github-readme-stats-flax-ten-18.vercel.app/api?username=laughable-9&show_icons=true&theme=default&hide_border=true"
-          tmp="$(mktemp)"
-          if curl -fsSL --retry 5 --retry-delay 10 --max-time 60 -o "$tmp" "$url"; then
-            if grep -q "<svg" "$tmp" && ! grep -qi "something went wrong" "$tmp" && ! grep -qi "rate limit" "$tmp"; then
-              cp "$tmp" cache/stats.svg
-              echo "stats card refreshed"
-            else
-              echo "stats card response did not look like a valid card, keeping last good copy"
-            fi
-          else
-            echo "stats card fetch failed, keeping last good copy"
-          fi
-
-      - name: Refresh streak card
-        run: |
-          url="https://streak-stats.demolab.com?user=laughable-9&hide_border=true"
-          tmp="$(mktemp)"
-          if curl -fsSL --retry 5 --retry-delay 10 --max-time 60 -o "$tmp" "$url"; then
-            if grep -q "<svg" "$tmp" && ! grep -qi "something went wrong" "$tmp" && ! grep -qi "rate limit" "$tmp"; then
-              cp "$tmp" cache/streak.svg
-              echo "streak card refreshed"
-            else
-              echo "streak card response did not look like a valid card, keeping last good copy"
-            fi
-          else
-            echo "streak card fetch failed, keeping last good copy"
           fi
 
       - name: Refresh top languages card
@@ -75,7 +43,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ ! -s cache/stats.svg ] && [ ! -s cache/streak.svg ] && [ ! -s cache/top-langs.svg ]; then
+          if [ ! -s cache/top-langs.svg ]; then
             echo "No cached SVGs available at all, nothing to publish."
             exit 0
           fi
