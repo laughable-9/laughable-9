@@ -16,8 +16,4 @@ Currently experimenting with Roblox game development!
 
 ## 📊 Stats
 
-![Kyle's GitHub stats](https://raw.githubusercontent.com/laughable-9/laughable-9/stats/stats.svg)
-
-![GitHub Streak](https://raw.githubusercontent.com/laughable-9/laughable-9/stats/streak.svg)
-
 ![Top Languages](https://raw.githubusercontent.com/laughable-9/laughable-9/stats/top-langs.svg)
